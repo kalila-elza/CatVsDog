@@ -84,9 +84,21 @@ elif menu == "🔍 Predict":
         **Fakta Menarik:** {desc['fact']}  
         """)
 
-        # Simulasi Pet Finder
+        # Simulasi Pet Finder + Lokasi
         if confidence > 70:
             st.info(f"✅ Peliharaan Anda terdeteksi sebagai **{predicted_class}**! CCTV menemukan hewan ini.")
+
+            # Simulasi lokasi CCTV (acak di sekitar Jakarta)
+            import pandas as pd
+            import random
+            center_lat, center_lon = -6.200000, 106.816666  # Jakarta
+            random_lat = center_lat + random.uniform(-0.01, 0.01)
+            random_lon = center_lon + random.uniform(-0.01, 0.01)
+
+            st.subheader("📍 Lokasi Deteksi")
+            st.markdown("Hewan ini terdeteksi oleh CCTV di lokasi berikut:")
+            df = pd.DataFrame({"lat": [random_lat], "lon": [random_lon]})
+            st.map(df, zoom=14)
         else:
             st.warning("⚠ Sistem tidak terlalu yakin. Coba unggah foto yang lebih jelas.")
 
